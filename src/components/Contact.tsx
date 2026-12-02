@@ -1,23 +1,27 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { siteConfig } from '../config/siteConfig'
-import { whatsappLink } from '../utils/links'
+import { useState } from "react";
+import type { SubmitEvent } from "react";
+import { siteConfig } from "../config/siteConfig";
+import { whatsappLink } from "../utils/links";
 
 export default function Contact() {
-  const { contact } = siteConfig
-  const [form, setForm] = useState({ name: '', phone: '', message: '' })
+  const { contact } = siteConfig;
+  const mapSrc =
+    contact.mapUrl ||
+    `https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`;
+  const [form, setForm] = useState({ name: "", phone: "", message: "" });
 
-  const update = (field: keyof typeof form) => (e: { target: { value: string } }) =>
-    setForm((prev) => ({ ...prev, [field]: e.target.value }))
+  const update =
+    (field: keyof typeof form) => (e: { target: { value: string } }) =>
+      setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault()
+  const onSubmit = (e: SubmitEvent) => {
+    e.preventDefault();
     const text = contact.form.whatsappTemplate
-      .replace('{name}', form.name)
-      .replace('{phone}', form.phone)
-      .replace('{message}', form.message)
-    window.open(whatsappLink(text), '_blank', 'noreferrer')
-  }
+      .replace("{name}", form.name)
+      .replace("{phone}", form.phone)
+      .replace("{message}", form.message);
+    window.open(whatsappLink(text), "_blank", "noreferrer");
+  };
 
   return (
     <section id={contact.id} className="section">
@@ -31,7 +35,7 @@ export default function Contact() {
           <ul className="contact__info">
             <li>
               <strong>{contact.labels.whatsapp}</strong>
-              <a href={whatsappLink('')} target="_blank" rel="noreferrer">
+              <a href={whatsappLink("")} target="_blank" rel="noreferrer">
                 +{contact.whatsapp}
               </a>
             </li>
@@ -46,25 +50,35 @@ export default function Contact() {
             <li>
               <strong>{contact.labels.instagram}</strong>
               <a href={contact.instagram} target="_blank" rel="noreferrer">
-                {contact.instagram.replace(/^https?:\/\/(www\.)?/, '')}
+                {contact.instagram.replace(/^https?:\/\/(www\.)?/, "")}
               </a>
             </li>
           </ul>
 
+          {contact.rightPanel === "map" ? (
+            <iframe
+              className="contact__map"
+              src={mapSrc}
+              title={contact.address}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          ) : (
           <form className="contact__form" onSubmit={onSubmit}>
             <input
               required
               placeholder={contact.form.name}
               aria-label={contact.form.name}
               value={form.name}
-              onChange={update('name')}
+              onChange={update("name")}
             />
             <input
               type="tel"
               placeholder={contact.form.phone}
               aria-label={contact.form.phone}
               value={form.phone}
-              onChange={update('phone')}
+              onChange={update("phone")}
             />
             <textarea
               required
@@ -72,18 +86,15 @@ export default function Contact() {
               placeholder={contact.form.message}
               aria-label={contact.form.message}
               value={form.message}
-              onChange={update('message')}
+              onChange={update("message")}
             />
             <button type="submit" className="btn">
               {contact.form.submit}
             </button>
           </form>
+          )}
         </div>
-
-        {contact.mapUrl && (
-          <iframe className="contact__map" src={contact.mapUrl} title={contact.address} loading="lazy" />
-        )}
       </div>
     </section>
-  )
+  );
 }

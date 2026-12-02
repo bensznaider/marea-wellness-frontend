@@ -1,21 +1,11 @@
+import type { SectionConfig } from "./types";
+
+// Rendered in order between hero and contact. `type` picks the component; `id` is the anchor.
+// The navbar is built from every `navLabel` (hero, sections, contact).
 // Image paths: only the file name matters; files are looked up in src/assets/images and src/assets/icons.
-// Section `id`s must match the `href`s in `navigation`.
-export const siteConfig = {
-  navigation: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Enfoque", href: "#enfoque" },
-    { label: "Actividades", href: "#actividades" },
-    { label: "Equipo", href: "#equipo" },
-    { label: "Contacto", href: "#contacto" },
-  ],
-
-  hero: {
-    id: "inicio",
-    // REPLACE WITH ACTUAL IMAGE WHEN PROVIDED
-    image: "/images/hero-placeholder.jpg",
-  },
-
-  about: {
+const sections: SectionConfig[] = [
+  {
+    type: "split",
     id: "nosotros",
     title: "Encontrá tu espacio de bienestar",
     subtitle:
@@ -23,15 +13,19 @@ export const siteConfig = {
     highlights: [],
     // REPLACE WITH ACTUAL IMAGE WHEN PROVIDED
     image: "/images/about-placeholder.jpg",
-    buttonText: "Conocé nuestras actividades",
-    buttonHref: "#actividades",
+    imagePosition: "right",
+    button: { text: "Conocé nuestras actividades", href: "#actividades" },
   },
 
-  approach: {
+  {
+    type: "default",
     id: "enfoque",
+    navLabel: "Enfoque",
+    background: "tinted",
+    cardVariant: "concept",
     title: "Nuestro enfoque",
     subtitle: "Los conceptos que guían cada una de nuestras prácticas.",
-    concepts: [
+    items: [
       {
         name: "Fluidez",
         description: "La capacidad de adaptarse y fluir con los cambios.",
@@ -62,13 +56,29 @@ export const siteConfig = {
     ],
   },
 
-  activities: {
+  {
+    type: "default",
     id: "actividades",
+    navLabel: "Actividades",
+    background: "light",
+    cardVariant: "image",
     eyebrow: "Encontrá la práctica ideal para tu momento",
     title: "Nuestras actividades",
     subtitle: "Adaptamos la práctica a distintos ritmos e intensidades.",
-    bookButtonText: "Reservar",
-    list: [
+    cta: {
+      text: "Reservar",
+      whatsappMessage: "Hola! Quiero reservar una clase de {name}.",
+    },
+    schedule: {
+      enabled: false,
+      title: "Horarios",
+      message: "Consultá por disponibilidad de horarios.",
+      items: [
+        { day: "Lunes", time: "9:00", activity: "Hatha Yoga" },
+        { day: "Miércoles", time: "18:00", activity: "Chi Kung" },
+      ],
+    },
+    items: [
       {
         name: "Hatha Yoga",
         tags: ["Tradicional", "Alineación"],
@@ -95,13 +105,24 @@ export const siteConfig = {
         description: "Una práctica que integra cuerpo, mente y respiración.",
         image: "/images/sga.jpg",
       },
+      {
+        name: "Talleres",
+        tags: ["Introductorio", "Jornada única"],
+        description:
+          "También ofrecemos talleres introductorios de jornada única sobre distintas actividades.",
+        image: "/images/talleres.jpg",
+      },
     ],
   },
 
-  team: {
+  {
+    type: "default",
     id: "equipo",
+    navLabel: "Equipo",
+    background: "tinted",
+    cardVariant: "member",
     title: "Quienes te acompañan",
-    members: [
+    items: [
       {
         name: "Meli Tedesco",
         role: "Instructora de Yoga",
@@ -116,26 +137,32 @@ export const siteConfig = {
       },
     ],
   },
+];
 
-  schedule: {
-    title: "Horarios",
-    message: "Consultá por disponibilidad de horarios.",
-    items: [
-      { day: "Lunes", time: "9:00", activity: "Hatha Yoga" },
-      { day: "Miércoles", time: "18:00", activity: "Chi Kung" },
-    ],
-    enabled: false,
+export const siteConfig = {
+  hero: {
+    id: "inicio",
+    navLabel: "Inicio",
+    // REPLACE WITH ACTUAL IMAGE WHEN PROVIDED
+    image: "/images/hero-placeholder.jpg",
   },
+
+  sections,
 
   contact: {
     id: "contacto",
-    title: "Vení a conocer nuestro espacio",
-    subtitle: "Conectá con nosotras",
+    navLabel: "Contacto",
+    title: "Conectá con Marea",
+    subtitle: "",
     whatsapp: "5493795019747",
     email: "info@mareawellness.com.ar",
-    address: "Ruta 43, km. 2,2, Corrientes, Argentina",
+    address: "Ruta 43, km. 2, Corrientes, Argentina",
     instagram: "https://www.instagram.com/marea_wellnessok",
-    mapUrl: "",
+    // What to show at the right of the contact info: the WhatsApp form or a Google map.
+    rightPanel: "map" as "form" | "map",
+    // Optional embed URL (Google Maps > Share > Embed a map); defaults to a search for `address`.
+    mapUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3540.5680237865563!2d-58.7290292!3d-27.4515702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x944541101f7aa823%3A0xcda5e777369b31a6!2sMarea%20Wellness!5e0!3m2!1ses-419!2sar!4v1796137717605!5m2!1ses-419!2sar",
     labels: {
       whatsapp: "WhatsApp",
       email: "Email",
@@ -150,8 +177,6 @@ export const siteConfig = {
       // {name}, {phone} and {message} are replaced with the visitor's input.
       whatsappTemplate: "Hola! Soy {name} ({phone}). {message}",
     },
-    // {activity} is replaced with the class name.
-    bookMessage: "Hola! Quiero reservar una clase de {activity}.",
   },
 
   footer: {

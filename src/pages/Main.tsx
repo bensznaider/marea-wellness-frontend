@@ -1,18 +1,20 @@
 import Hero from '../components/Hero'
-import About from '../components/About'
-import Approach from '../components/Approach'
-import Areas from '../components/Areas'
-import Team from '../components/Team'
+import SplitSection from '../components/SplitSection'
+import DefaultSection from '../components/DefaultSection'
 import Contact from '../components/Contact'
+import { siteConfig } from '../config/siteConfig'
 
 export default function Main() {
   return (
     <>
       <Hero />
-      <About />
-      <Approach />
-      <Areas />
-      <Team />
+      {siteConfig.sections.map((section) =>
+        section.type === 'split' ? (
+          <SplitSection key={section.id} {...section} />
+        ) : (
+          <DefaultSection key={section.id} {...section} />
+        ),
+      )}
       <Contact />
     </>
   )
