@@ -3,6 +3,12 @@ import { businessConfig } from '../config/businessConfig'
 import { siteConfig } from '../config/siteConfig'
 import { asset } from '../utils/assets'
 
+const { hero, sections, contact } = siteConfig
+const items: { id: string; navLabel?: string }[] = [hero, ...sections, contact]
+const navigation = items.flatMap((s) =>
+  s.navLabel ? [{ label: s.navLabel, href: `#${s.id}` }] : [],
+)
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const logo = asset(businessConfig.logo)
@@ -10,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar__inner">
-        <a className="navbar__brand" href={siteConfig.navigation[0].href} onClick={() => setOpen(false)}>
+        <a className="navbar__brand" href={`#${hero.id}`} onClick={() => setOpen(false)}>
           {logo && <img src={logo} alt="" />}
           <span>{businessConfig.name}</span>
         </a>
@@ -29,7 +35,7 @@ export default function Navbar() {
         </button>
 
         <nav id="navbar-links" className={`navbar__links ${open ? 'is-open' : ''}`}>
-          {siteConfig.navigation.map((item) => (
+          {navigation.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
             </a>

@@ -1,0 +1,49 @@
+export type SectionBackground = "default" | "tinted" | "light";
+
+export type CardItem = {
+  name: string;
+  description: string;
+  image?: string;
+  tags?: string[];
+  role?: string;
+};
+
+export type ScheduleConfig = {
+  enabled: boolean;
+  title: string;
+  message: string;
+  items: { day: string; time: string; activity: string }[];
+};
+
+type BaseSection = {
+  id: string;
+  // Shown in the navbar; sections without it are left out of the menu.
+  navLabel?: string;
+  background?: SectionBackground;
+};
+
+export type SplitSectionConfig = BaseSection & {
+  type: "split";
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  highlights: string[];
+  image: string;
+  imagePosition?: "left" | "right";
+  button?: { text: string; href: string };
+};
+
+export type DefaultSectionConfig = BaseSection & {
+  type: "default";
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  // concept: text only. image: photo + tags + optional button. member: round avatar + role.
+  cardVariant: "concept" | "image" | "member";
+  items: CardItem[];
+  // Per-card WhatsApp button; {name} in whatsappMessage is replaced with the card name.
+  cta?: { text: string; whatsappMessage: string };
+  schedule?: ScheduleConfig;
+};
+
+export type SectionConfig = SplitSectionConfig | DefaultSectionConfig;

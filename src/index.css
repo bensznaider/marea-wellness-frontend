@@ -107,6 +107,10 @@ section[id] {
   background: var(--color-tint);
 }
 
+.section--light {
+  background-color: var(--color-light);
+}
+
 .section__header {
   text-align: center;
   max-width: 640px;
@@ -185,6 +189,7 @@ section[id] {
   height: var(--nav-height);
   background: var(--color-dark);
   color: var(--color-background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .navbar__inner {
@@ -331,21 +336,21 @@ section[id] {
   letter-spacing: 0.08em;
 }
 
-.about__subtitle {
+.split__subtitle {
   margin: 0;
   max-width: 50ch;
   font-size: 1.25rem;
   color: var(--color-muted);
 }
 
-.about__highlights {
+.split__highlights {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-bottom: 2rem;
 }
 
-.about__highlights li {
+.split__highlights li {
   padding: 0.35rem 1rem;
   border: 1px solid var(--color-secondary);
   border-radius: 999px;
@@ -353,24 +358,28 @@ section[id] {
   background: var(--color-tint);
 }
 
-.about__grid {
+.split {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 4rem;
   align-items: center;
 }
 
-.about__content h1 {
+.split--reverse {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.split--reverse .split__image {
+  order: -1;
+}
+
+.split__content h1 {
   margin-bottom: 1.25rem;
 }
 
-.about__image {
+.split__image {
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
-}
-
-.areas__inner {
-  background-color: var(--color-light);
 }
 
 /* Cards */
@@ -430,6 +439,22 @@ section[id] {
 
 .card__body {
   padding: 1.5rem;
+}
+
+.card--image {
+  display: flex;
+  flex-direction: column;
+}
+
+.card--image .card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card--image .btn {
+  margin-top: auto;
 }
 
 .card__avatar {
@@ -519,8 +544,8 @@ section[id] {
 
 .contact__map {
   width: 100%;
-  height: 360px;
-  margin-top: 3rem;
+  min-height: 360px;
+  height: 100%;
   border: 0;
   border-radius: var(--radius);
 }
@@ -580,8 +605,13 @@ section[id] {
     gap: 2.5rem;
   }
 
-  .about__grid {
+  .split,
+  .split--reverse {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .split--reverse .split__image {
+    order: 0;
   }
 }
