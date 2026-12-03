@@ -1,5 +1,5 @@
 import type { SplitSectionConfig } from "../config/types";
-import Picture from "./Picture";
+import Picture from "./ui/Picture";
 
 export default function SplitSection({
   id,

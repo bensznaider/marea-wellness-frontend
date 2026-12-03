@@ -130,7 +130,9 @@ section[id] {
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.9rem 2rem;
   border: 1.5px solid var(--color-primary);
   border-radius: 999px;
@@ -141,6 +143,7 @@ section[id] {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
+  text-align: center;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -417,6 +420,10 @@ section[id] {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 100%;
+  min-width: 220px;
+  max-width: 272px;
+  justify-self: center;
 }
 
 /* Fixed-width cards centered, so a single member doesn't stretch to the full container. */
@@ -428,7 +435,53 @@ section[id] {
 }
 
 .card--member {
+  position: relative;
   flex: 0 1 300px;
+}
+
+.card__more {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s,
+    border 0.1s;
+}
+
+.card__more:hover {
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.card__more:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.card__dialog {
+  width: min(32rem, calc(100% - 2rem));
+  min-height: 8rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+.card__dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
 }
 
 /* height must stay auto: 100% would resolve to the whole stretched card and push the body out. */
@@ -444,6 +497,9 @@ section[id] {
 .card--image {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 350px;
+  justify-self: center;
 }
 
 .card--image .card__body {
@@ -542,12 +598,45 @@ section[id] {
   border-color: var(--color-primary);
 }
 
+.contact__map-wrap {
+  position: relative;
+  min-height: 360px;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius);
+  background: var(--color-tint);
+}
+
 .contact__map {
+  display: block;
   width: 100%;
   min-height: 360px;
   height: 100%;
   border: 0;
-  border-radius: var(--radius);
+}
+
+.contact__map-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-background) 72%, transparent);
+}
+
+.contact__map-spinner {
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 3px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: map-spinner 0.8s linear infinite;
+}
+
+@keyframes map-spinner {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Footer */
@@ -570,15 +659,16 @@ section[id] {
   }
 
   .navbar__links {
-    position: absolute;
+    position: fixed;
     top: var(--nav-height);
+    bottom: 0;
     left: 0;
     right: 0;
     flex-direction: column;
     gap: 0;
     padding: 0.5rem 1.5rem 1.5rem;
     background: var(--color-dark);
-    transform: translateY(-120%);
+    transform: translateX(-100%);
     visibility: hidden;
     transition:
       transform 0.3s,
@@ -594,6 +684,7 @@ section[id] {
     padding: 1rem 0;
     border-bottom: 1px solid
       color-mix(in srgb, var(--color-background) 20%, transparent);
+    text-align: center;
   }
 
   .navbar__links a::after {
@@ -613,5 +704,9 @@ section[id] {
 
   .split--reverse .split__image {
     order: 0;
+  }
+
+  .split__content h1 {
+    text-align: center;
   }
 }

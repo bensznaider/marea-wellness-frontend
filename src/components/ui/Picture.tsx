@@ -1,4 +1,4 @@
-import { asset } from '../utils/assets'
+import { asset } from '../../utils/assets'
 
 interface PictureProps {
   src?: string
