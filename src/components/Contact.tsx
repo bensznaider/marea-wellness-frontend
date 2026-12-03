@@ -9,6 +9,7 @@ export default function Contact() {
     contact.mapUrl ||
     `https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`;
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   const update =
     (field: keyof typeof form) => (e: { target: { value: string } }) =>
@@ -56,14 +57,22 @@ export default function Contact() {
           </ul>
 
           {contact.rightPanel === "map" ? (
-            <iframe
-              className="contact__map"
-              src={mapSrc}
-              title={contact.address}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <div className="contact__map-wrap" aria-busy={!mapLoaded}>
+              {!mapLoaded && (
+                <div className="contact__map-loading" role="status" aria-label="Cargando mapa">
+                  <span className="contact__map-spinner" />
+                </div>
+              )}
+              <iframe
+                className="contact__map"
+                src={mapSrc}
+                title={contact.address}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                onLoad={() => setMapLoaded(true)}
+              />
+            </div>
           ) : (
           <form className="contact__form" onSubmit={onSubmit}>
             <input
