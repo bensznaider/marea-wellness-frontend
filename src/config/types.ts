@@ -5,6 +5,7 @@ export type CardItem = {
   description: string;
   image?: string;
   tags?: string[];
+  specialTag?: string;
   role?: string;
 };
 

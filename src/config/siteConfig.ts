@@ -9,7 +9,7 @@ const sections: SectionConfig[] = [
     id: "nosotros",
     title: "Encontrá tu espacio de bienestar",
     subtitle:
-      "Movimiento y conexión en un ambiente de relajación pensado para vos, a través de múltiples disciplinas en grupos reducidos.",
+      "Movimiento y conexión en un ambiente de relajación pensado para vos, a través de múltiples disciplinas grupales y personalizadas.",
     highlights: [],
     // REPLACE WITH ACTUAL IMAGE WHEN PROVIDED
     image: "/images/about-placeholder.jpg",
@@ -67,7 +67,7 @@ const sections: SectionConfig[] = [
     subtitle: "Adaptamos la práctica a distintos ritmos e intensidades.",
     cta: {
       text: "Reservar",
-      whatsappMessage: "Hola! Quiero reservar una clase de {name}.",
+      whatsappMessage: "Hola! Quiero hacer una reserva para {name}.",
     },
     schedule: {
       enabled: false,
@@ -84,33 +84,33 @@ const sections: SectionConfig[] = [
         tags: ["Tradicional", "Alineación"],
         description:
           "Una práctica que combina posturas, respiración y relajación.",
-        image: "/images/hatha.jpg",
+        image: "/images/hatha-yoga.jpeg",
       },
       {
-        name: "Chi Kung",
+        name: "Yoga Integral",
         tags: ["Suave", "Respiración"],
         description: "Una práctica que integra cuerpo, mente y respiración.",
-        image: "/images/chi-kung.jpg",
+        image: "/images/yoga-integral.jpeg",
       },
       {
         name: "Power Yoga",
         tags: ["Dinámico", "Fuerza"],
         description:
           "Una práctica que combina fuerza, flexibilidad y respiración.",
-        image: "/images/power-yoga.jpg",
+        image: "/images/power-yoga.jpeg",
       },
       {
         name: "SGA (Stretching Global Activo)",
         tags: ["Suave", "Respiración"],
         description: "Una práctica que integra cuerpo, mente y respiración.",
-        image: "/images/sga.jpg",
+        image: "/images/stretching.jpeg",
       },
       {
         name: "Talleres",
         tags: ["Introductorio", "Jornada única"],
         description:
-          "También ofrecemos talleres introductorios de jornada única sobre distintas actividades.",
-        image: "/images/talleres.jpg",
+          "El salón esta disponible para quienes buscan un espacio para desarrollar actividades de jornada única.",
+        image: "/images/talleres.jpeg",
       },
     ],
   },
@@ -125,15 +125,21 @@ const sections: SectionConfig[] = [
     items: [
       {
         name: "Meli Tedesco",
-        role: "Instructora de Yoga",
+        role: "Instructora de técnicas de respiración y meditación / Profesora de Hatha Yoga - Yoga Prenatal - Yoga Infantil",
         description: "Acompaña prácticas de Hatha Yoga.",
-        image: "/images/meli.jpg",
+        image: "/images/meli-tedesco.jpg",
       },
       {
         name: "Sole Tedesco",
-        role: "Kinesióloga / Instructora de Yoga",
+        role: "Lic. en Kinesiologia especialista en reeducación postural global / Instructora de Stretching (SGA) Instructora de técnicas de respiración y meditación / Profesora de Hatha Yoga",
         description: "Acompaña prácticas de SGA.",
-        image: "/images/sole.jpg",
+        image: "/images/sole-tedesco.jpg",
+      },
+      {
+        name: "Yenny Pérez",
+        role: "Instructora de Hatha Yoga",
+        description: "Acompaña prácticas de SGA.",
+        image: "/images/yenny-perez.jpg",
       },
     ],
   },
@@ -143,8 +149,7 @@ export const siteConfig = {
   hero: {
     id: "inicio",
     navLabel: "Inicio",
-    // REPLACE WITH ACTUAL IMAGE WHEN PROVIDED
-    image: "/images/hero-placeholder.jpg",
+    image: "/images/hero.jpeg",
   },
 
   sections,
