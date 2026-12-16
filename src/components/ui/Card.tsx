@@ -40,7 +40,8 @@ export const Card = ({
           className="card__dialog"
           aria-label={`More about ${item.name}`}
           onClick={(event) => {
-            if (event.target === event.currentTarget) dialogRef.current?.close();
+            if (event.target === event.currentTarget)
+              dialogRef.current?.close();
           }}
         />
         {item.image && (
@@ -63,6 +64,7 @@ export const Card = ({
         {item.tags && item.tags.length > 0 && (
           <span className="tag">{item.tags.join(" / ")}</span>
         )}
+        {item.specialTag && <span className="special-tag">{item.specialTag}</span>}
         <h3>{item.name}</h3>
         <p>{item.description}</p>
         {cta && (
