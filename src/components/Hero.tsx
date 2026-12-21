@@ -26,7 +26,7 @@ export default function Hero() {
               alt={`${businessConfig.name} logo`}
             />
           )}
-          <p className="hero__name">{businessConfig.name}</p>
+          <h1 className="hero__name">{businessConfig.name}</h1>
           <p className="hero__tagline">{businessConfig.tagline}</p>
         </header>
       </div>

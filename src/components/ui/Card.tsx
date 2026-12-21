@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { whatsappLink } from "../../utils/links";
 import Picture from "./Picture";
 import type { CardItem } from "../../config/types";
+import { InstagramIcon } from "./Icons";
 
 export const Card = ({
   item,
@@ -27,29 +28,59 @@ export const Card = ({
   if (cardVariant === "member") {
     return (
       <article key={item.name} className="card card--member">
-        <button
-          className="card__more"
-          type="button"
-          aria-label={`More about ${item.name}`}
-          onClick={() => dialogRef.current?.showModal()}
-        >
-          +
-        </button>
-        <dialog
-          ref={dialogRef}
-          className="card__dialog"
-          aria-label={`More about ${item.name}`}
-          onClick={(event) => {
-            if (event.target === event.currentTarget)
-              dialogRef.current?.close();
-          }}
-        />
+        {item.extendedDescription && (
+          <>
+            <button
+              className="card__more"
+              type="button"
+              aria-label={`More about ${item.name}`}
+              onClick={() => dialogRef.current?.showModal()}
+            >
+              +
+            </button>
+            <dialog
+              ref={dialogRef}
+              className="card__dialog"
+              aria-label={`More about ${item.name}`}
+              onClick={(event) => {
+                if (event.target === event.currentTarget)
+                  dialogRef.current?.close();
+              }}
+            >
+              <div className="card__dialog-content">
+                <h3>{item.name}</h3>
+                <p>{item.extendedDescription}</p>
+                <button
+                  className="card__dialog-close"
+                  type="button"
+                  onClick={() => dialogRef.current?.close()}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </dialog>
+          </>
+        )}
         {item.image && (
           <Picture className="card__avatar" src={item.image} alt={item.name} />
         )}
         <h3>{item.name}</h3>
-        {item.role && <span className="tag">{item.role}</span>}
-        <p>{item.description}</p>
+        {item.tags && item.tags.length > 0 && (
+          <span className="tag">{item.tags.join(" / ")}</span>
+        )}
+        {item.description && <p>{item.description}</p>}
+        {item.socialMedia &&
+          Object.entries(item.socialMedia).map(([key, value]) => (
+            <a
+              key={key}
+              className="card__socialmedia"
+              href={`https://www.${key}.com/${value}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {key === "instagram" && <InstagramIcon />} {value}
+            </a>
+          ))}
       </article>
     );
   }
@@ -64,7 +95,9 @@ export const Card = ({
         {item.tags && item.tags.length > 0 && (
           <span className="tag">{item.tags.join(" / ")}</span>
         )}
-        {item.specialTag && <span className="special-tag">{item.specialTag}</span>}
+        {item.specialTags && item.specialTags.length > 0 && (
+          <span className="special-tag">{item.specialTags?.join(" / ")}</span>
+        )}
         <h3>{item.name}</h3>
         <p>{item.description}</p>
         {cta && (
