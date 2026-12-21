@@ -23,7 +23,7 @@ const sections: SectionConfig[] = [
     navLabel: "Enfoque",
     background: "tinted",
     cardVariant: "concept",
-    title: "Nuestro enfoque",
+    title: "Enfoque",
     subtitle: "Los conceptos que guían cada una de nuestras prácticas.",
     items: [
       {
@@ -63,11 +63,11 @@ const sections: SectionConfig[] = [
     background: "light",
     cardVariant: "image",
     eyebrow: "Encontrá la práctica ideal para tu momento",
-    title: "Nuestras actividades",
+    title: "Actividades",
     subtitle: "Adaptamos la práctica a distintos ritmos e intensidades.",
     cta: {
-      text: "Reservar",
-      whatsappMessage: "Hola! Quiero hacer una reserva para {name}.",
+      text: "Inscribirse",
+      whatsappMessage: "Hola! Quiero inscribirme a {name}.",
     },
     schedule: {
       enabled: false,
@@ -81,28 +81,30 @@ const sections: SectionConfig[] = [
     items: [
       {
         name: "Hatha Yoga",
-        tags: ["Tradicional", "Alineación"],
+        tags: ["Tradicional"],
         description:
-          "Una práctica que combina posturas, respiración y relajación.",
+          "Una práctica que integra cuerpo, mente y respiración consciente.",
         image: "/images/hatha-yoga.jpeg",
       },
       {
         name: "Yoga Integral",
-        tags: ["Suave", "Respiración"],
-        description: "Una práctica que integra cuerpo, mente y respiración.",
+        tags: ["Suave", "Equilibrio interno"],
+        description:
+          "Una práctica que integra posturas tradicionales del Yoga con amplias disciplinas de bienestar.",
         image: "/images/yoga-integral.jpeg",
       },
       {
         name: "Power Yoga",
         tags: ["Dinámico", "Fuerza"],
         description:
-          "Una práctica que combina fuerza, flexibilidad y respiración.",
+          "Una práctica que combina posturas con elementos para trabajo de fuerza y elongación.",
         image: "/images/power-yoga.jpeg",
       },
       {
         name: "SGA (Stretching Global Activo)",
-        tags: ["Suave", "Respiración"],
-        description: "Una práctica que integra cuerpo, mente y respiración.",
+        tags: ["Alineación", "Elongación"],
+        description:
+          "Un método que viene de la Rehabilitación Postural Global para alinear la columna y estirar cadenas musculares.",
         image: "/images/stretching.jpeg",
       },
       {
@@ -121,25 +123,49 @@ const sections: SectionConfig[] = [
     navLabel: "Equipo",
     background: "tinted",
     cardVariant: "member",
-    title: "Quienes te acompañan",
+    title: "Equipo",
     items: [
       {
         name: "Meli Tedesco",
-        role: "Instructora de técnicas de respiración y meditación / Profesora de Hatha Yoga - Yoga Prenatal - Yoga Infantil",
-        description: "Acompaña prácticas de Hatha Yoga.",
+        tags: [
+          "Instructora de técnicas de respiración y meditación",
+          "Profesora de Hatha Yoga",
+          "Yoga Prenatal",
+          "Yoga Infantil",
+        ],
+        //description: "Acompaña prácticas de Hatha Yoga.",
         image: "/images/meli-tedesco.jpg",
+        socialMedia: {
+          instagram: "meli_tedesco",
+        },
       },
       {
         name: "Sole Tedesco",
-        role: "Lic. en Kinesiologia especialista en reeducación postural global / Instructora de Stretching (SGA) Instructora de técnicas de respiración y meditación / Profesora de Hatha Yoga",
-        description: "Acompaña prácticas de SGA.",
+        tags: [
+          "Lic. en Kinesiologia especialista en reeducación postural global",
+          "Instructora de Stretching (SGA)",
+          "Instructora de técnicas de respiración y meditación",
+          "Profesora de Hatha Yoga",
+        ],
+        //description: "Acompaña prácticas de SGA.",
         image: "/images/sole-tedesco.jpg",
+        socialMedia: {
+          instagram: "sole_tedesco",
+        },
       },
       {
         name: "Yenny Pérez",
-        role: "Instructora de Hatha Yoga",
-        description: "Acompaña prácticas de SGA.",
+        tags: [
+          "Instructora de Hatha Yoga",
+          "Yoga Integral",
+          "Instructora de Chi Kung Terapéutico",
+          "Masajista profesional",
+        ],
+        //description: "Acompaña prácticas de SGA.",
         image: "/images/yenny-perez.jpg",
+        socialMedia: {
+          instagram: "yenny_perez",
+        },
       },
     ],
   },

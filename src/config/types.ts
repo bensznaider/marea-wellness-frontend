@@ -2,11 +2,16 @@ export type SectionBackground = "default" | "tinted" | "light";
 
 export type CardItem = {
   name: string;
-  description: string;
+  description?: string;
+  extendedDescription?: string;
   image?: string;
   tags?: string[];
-  specialTag?: string;
-  role?: string;
+  specialTags?: string[];
+  socialMedia?: {
+    instagram?: string;
+    facebook?: string;
+    linkedin?: string;
+  };
 };
 
 export type ScheduleConfig = {

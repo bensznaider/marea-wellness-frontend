@@ -19,7 +19,7 @@ export default function SplitSection({
       >
         <div className="split__content">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1>{title}</h1>
+          <h2>{title}</h2>
           <div className="box">
             <p className="split__subtitle">{subtitle}</p>
             <ul className="split__highlights">
