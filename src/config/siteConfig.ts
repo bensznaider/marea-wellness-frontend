@@ -85,6 +85,7 @@ const sections: SectionConfig[] = [
         description:
           "Una práctica que integra cuerpo, mente y respiración consciente.",
         image: "/images/hatha-yoga.jpeg",
+        altText: "Personas practicando Hatha Yoga",
       },
       {
         name: "Yoga Integral",
@@ -92,6 +93,7 @@ const sections: SectionConfig[] = [
         description:
           "Una práctica que integra posturas tradicionales del Yoga con amplias disciplinas de bienestar.",
         image: "/images/yoga-integral.jpeg",
+        altText: "Personas en una clase de Yoga Integral",
       },
       {
         name: "Power Yoga",
@@ -99,20 +101,23 @@ const sections: SectionConfig[] = [
         description:
           "Una práctica que combina posturas con elementos para trabajo de fuerza y elongación.",
         image: "/images/power-yoga.jpeg",
+        altText: "Personas haciendo una clase Power Yoga",
       },
       {
         name: "SGA (Stretching Global Activo)",
         tags: ["Alineación", "Elongación"],
         description:
-          "Un método que viene de la Rehabilitación Postural Global para alinear la columna y estirar cadenas musculares.",
+          "Un método que surge de la Rehabilitación Postural Global para alinear la columna y estirar cadenas musculares.",
         image: "/images/stretching.jpeg",
+        altText: "Personas realizando Stretching Global Activo",
       },
       {
         name: "Talleres",
         tags: ["Introductorio", "Jornada única"],
         description:
-          "El salón esta disponible para quienes buscan un espacio para desarrollar actividades de jornada única.",
+          "El salón está disponible para quienes buscan un espacio donde desarrollar actividades de jornada única.",
         image: "/images/talleres.jpeg",
+        altText: "Personas participando en un taller de jornada única",
       },
     ],
   },
@@ -136,8 +141,9 @@ const sections: SectionConfig[] = [
         //description: "Acompaña prácticas de Hatha Yoga.",
         image: "/images/meli-tedesco.jpg",
         socialMedia: {
-          instagram: "meli_tedesco",
+          instagram: "tedescomeli",
         },
+        altText: "Retrato de Meli Tedesco",
       },
       {
         name: "Sole Tedesco",
@@ -149,8 +155,9 @@ const sections: SectionConfig[] = [
         ],
         //description: "Acompaña prácticas de SGA.",
         image: "/images/sole-tedesco.jpg",
+        altText: "Retrato de Sole Tedesco",
         socialMedia: {
-          instagram: "sole_tedesco",
+          instagram: "soletedesco",
         },
       },
       {
@@ -162,7 +169,8 @@ const sections: SectionConfig[] = [
           "Masajista profesional",
         ],
         //description: "Acompaña prácticas de SGA.",
-        image: "/images/yenny-perez.jpg",
+        image: "/images/yenny-perez.jpeg",
+        altText: "Retrato de Yenny Pérez",
         socialMedia: {
           instagram: "yenny_perez",
         },
@@ -176,6 +184,7 @@ export const siteConfig = {
     id: "inicio",
     navLabel: "Inicio",
     image: "/images/hero.jpeg",
+    altText: "Relajación en una clase de yoga en el espacio de Marea Wellness.",
   },
 
   sections,
@@ -208,6 +217,12 @@ export const siteConfig = {
       // {name}, {phone} and {message} are replaced with the visitor's input.
       whatsappTemplate: "Hola! Soy {name} ({phone}). {message}",
     },
+  },
+
+  notFound: {
+    title: "Página no encontrada",
+    message: "La página que buscás no existe o fue movida.",
+    linkText: "Volver al inicio",
   },
 
   footer: {

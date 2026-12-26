@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { SubmitEvent } from "react";
 import { siteConfig } from "../config/siteConfig";
 import { whatsappLink } from "../utils/links";
@@ -10,6 +10,12 @@ export default function Contact() {
     `https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`;
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
   const [mapLoaded, setMapLoaded] = useState(false);
+  // False in the prerendered HTML so the iframe's load event can't fire before hydration.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const update =
     (field: keyof typeof form) => (e: { target: { value: string } }) =>
@@ -63,15 +69,17 @@ export default function Contact() {
                   <span className="contact__map-spinner" />
                 </div>
               )}
-              <iframe
-                className="contact__map"
-                src={mapSrc}
-                title={contact.address}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                onLoad={() => setMapLoaded(true)}
-              />
+              {hydrated && (
+                <iframe
+                  className="contact__map"
+                  src={mapSrc}
+                  title={contact.address}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  onLoad={() => setMapLoaded(true)}
+                />
+              )}
             </div>
           ) : (
           <form className="contact__form" onSubmit={onSubmit}>

@@ -1,20 +1,15 @@
 import Hero from '../components/Hero'
-import SplitSection from '../components/SplitSection'
-import DefaultSection from '../components/DefaultSection'
+import Section from '../components/Section'
 import Contact from '../components/Contact'
-import { siteConfig } from '../config/siteConfig'
+import { homeSections } from '../utils/routes'
 
 export default function Main() {
   return (
     <>
       <Hero />
-      {siteConfig.sections.map((section) =>
-        section.type === 'split' ? (
-          <SplitSection key={section.id} {...section} />
-        ) : (
-          <DefaultSection key={section.id} {...section} />
-        ),
-      )}
+      {homeSections.map((section) => (
+        <Section key={section.id} config={section} />
+      ))}
       <Contact />
     </>
   )
