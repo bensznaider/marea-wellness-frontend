@@ -5,6 +5,7 @@ export type CardItem = {
   description?: string;
   extendedDescription?: string;
   image?: string;
+  altText?: string;
   tags?: string[];
   specialTags?: string[];
   socialMedia?: {
@@ -26,6 +27,10 @@ type BaseSection = {
   // Shown in the navbar; sections without it are left out of the menu.
   navLabel?: string;
   background?: SectionBackground;
+  // Gives the section its own page (e.g. "/actividades", no trailing slash); without it the section lives on the home page.
+  path?: string;
+  // Search result title and description of the section's own page; falls back to `title` and the site description.
+  seo?: { title: string; description: string };
 };
 
 export type SplitSectionConfig = BaseSection & {

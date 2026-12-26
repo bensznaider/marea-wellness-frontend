@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { whatsappLink } from "../../utils/links";
 import Picture from "./Picture";
 import type { CardItem } from "../../config/types";
-import { InstagramIcon } from "./Icons";
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from "./Icons";
 
 export const Card = ({
   item,
@@ -62,7 +62,11 @@ export const Card = ({
           </>
         )}
         {item.image && (
-          <Picture className="card__avatar" src={item.image} alt={item.name} />
+          <Picture
+            className="card__avatar"
+            src={item.image}
+            alt={item.altText ?? ""}
+          />
         )}
         <h3>{item.name}</h3>
         {item.tags && item.tags.length > 0 && (
@@ -78,7 +82,9 @@ export const Card = ({
               target="_blank"
               rel="noreferrer"
             >
-              {key === "instagram" && <InstagramIcon />} {value}
+              {key === "instagram" && <InstagramIcon />}
+              {key === "facebook" && <FacebookIcon />}
+              {key === "linkedin" && <LinkedInIcon />} {value}
             </a>
           ))}
       </article>
@@ -89,7 +95,11 @@ export const Card = ({
   return (
     <article key={item.name} className="card card--image">
       {item.image && (
-        <Picture className="card__image" src={item.image} alt={item.name} />
+        <Picture
+          className="card__image"
+          src={item.image}
+          alt={item.altText ?? ""}
+        />
       )}
       <div className="card__body">
         {item.tags && item.tags.length > 0 && (

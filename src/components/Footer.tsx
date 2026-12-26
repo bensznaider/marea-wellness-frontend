@@ -4,7 +4,7 @@ import { siteConfig } from "../config/siteConfig";
 export default function Footer() {
   return (
     <footer className="footer">
-      <p>
+      <p suppressHydrationWarning>
         © {new Date().getFullYear()} {businessConfig.name} —{" "}
         {siteConfig.footer.text}
       </p>

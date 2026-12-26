@@ -10,13 +10,18 @@ export default function Hero() {
 
   return (
     <section id={hero.id} className="hero">
-      <div
-        className="hero__backdrop"
-        style={
-          background ? { backgroundImage: `url("${background}")` } : undefined
-        }
-        aria-hidden="true"
-      />
+      {background ? (
+        <img
+          className="hero__backdrop"
+          src={background}
+          alt={hero.altText}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+      ) : (
+        <div className="hero__backdrop" aria-hidden="true" />
+      )}
       <div className="container hero__inner">
         <header className="hero__brand">
           {logo && (
