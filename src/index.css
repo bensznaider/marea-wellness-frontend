@@ -1,5 +1,6 @@
 /* Colors and fonts are set from brandConfig on <html> (see utils/theme.ts); these are only fallbacks. */
 :root {
+  color-scheme: only light; /* Set to prevent Auto Dark Mode on browsers when operating system is in dark mode*/
   --color-primary: #0f4c5c;
   --color-secondary: #dcc5a1;
   --color-background: #f4efe6;
@@ -721,6 +722,19 @@ img.hero__backdrop {
   margin: 0;
 }
 
+/* Scroll reveals are enabled by the client entry point; prerendered HTML stays visible without JavaScript. */
+html.has-scroll-reveal
+  :is(main .hero, main .section, main .card):not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+html.has-scroll-reveal :is(main .hero, main .section, main .card) {
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+
 /* Mobile */
 @media (max-width: 860px) {
   .navbar__toggle {
@@ -777,5 +791,13 @@ img.hero__backdrop {
 
   .split__content h2 {
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-reveal :is(main .hero, main .section, main .card) {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
