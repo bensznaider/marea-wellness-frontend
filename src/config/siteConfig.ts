@@ -139,7 +139,7 @@ const sections: SectionConfig[] = [
           "Yoga Infantil",
         ],
         //description: "Acompaña prácticas de Hatha Yoga.",
-        image: "/images/meli-tedesco.jpg",
+        image: "/images/meli-tedesco.jpeg",
         socialMedia: {
           instagram: "tedescomeli",
         },
@@ -172,7 +172,7 @@ const sections: SectionConfig[] = [
         image: "/images/yenny-perez.jpeg",
         altText: "Retrato de Yenny Pérez",
         socialMedia: {
-          instagram: "yenny_perez",
+          instagram: "_yennyperez",
         },
       },
     ],
@@ -197,7 +197,7 @@ export const siteConfig = {
     whatsapp: "5493795019747",
     email: "info@mareawellness.com.ar",
     address: "Ruta 43, km. 2, Corrientes, Argentina",
-    instagram: "https://www.instagram.com/marea_wellnessok",
+    instagram: "marea_wellnessok",
     // What to show at the right of the contact info: the WhatsApp form or a Google map.
     rightPanel: "map" as "form" | "map",
     // Optional embed URL (Google Maps > Share > Embed a map); defaults to a search for `address`.

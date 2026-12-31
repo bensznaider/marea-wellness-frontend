@@ -13,6 +13,9 @@ const app = (
   </StrictMode>
 )
 
+// Enable reveal styles only when JavaScript runs, keeping prerendered content visible otherwise.
+document.documentElement.classList.add('has-scroll-reveal')
+
 // The dev server serves an empty root; the production build ships prerendered HTML to hydrate.
 if (container.hasChildNodes()) hydrateRoot(container, app)
 else createRoot(container).render(app)

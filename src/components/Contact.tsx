@@ -56,8 +56,12 @@ export default function Contact() {
             </li>
             <li>
               <strong>{contact.labels.instagram}</strong>
-              <a href={contact.instagram} target="_blank" rel="noreferrer">
-                {contact.instagram.replace(/^https?:\/\/(www\.)?/, "")}
+              <a
+                href={`https://www.instagram.com/${contact.instagram}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {contact.instagram}
               </a>
             </li>
           </ul>
@@ -65,7 +69,11 @@ export default function Contact() {
           {contact.rightPanel === "map" ? (
             <div className="contact__map-wrap" aria-busy={!mapLoaded}>
               {!mapLoaded && (
-                <div className="contact__map-loading" role="status" aria-label="Cargando mapa">
+                <div
+                  className="contact__map-loading"
+                  role="status"
+                  aria-label="Cargando mapa"
+                >
                   <span className="contact__map-spinner" />
                 </div>
               )}
@@ -82,33 +90,33 @@ export default function Contact() {
               )}
             </div>
           ) : (
-          <form className="contact__form" onSubmit={onSubmit}>
-            <input
-              required
-              placeholder={contact.form.name}
-              aria-label={contact.form.name}
-              value={form.name}
-              onChange={update("name")}
-            />
-            <input
-              type="tel"
-              placeholder={contact.form.phone}
-              aria-label={contact.form.phone}
-              value={form.phone}
-              onChange={update("phone")}
-            />
-            <textarea
-              required
-              rows={4}
-              placeholder={contact.form.message}
-              aria-label={contact.form.message}
-              value={form.message}
-              onChange={update("message")}
-            />
-            <button type="submit" className="btn">
-              {contact.form.submit}
-            </button>
-          </form>
+            <form className="contact__form" onSubmit={onSubmit}>
+              <input
+                required
+                placeholder={contact.form.name}
+                aria-label={contact.form.name}
+                value={form.name}
+                onChange={update("name")}
+              />
+              <input
+                type="tel"
+                placeholder={contact.form.phone}
+                aria-label={contact.form.phone}
+                value={form.phone}
+                onChange={update("phone")}
+              />
+              <textarea
+                required
+                rows={4}
+                placeholder={contact.form.message}
+                aria-label={contact.form.message}
+                value={form.message}
+                onChange={update("message")}
+              />
+              <button type="submit" className="btn">
+                {contact.form.submit}
+              </button>
+            </form>
           )}
         </div>
       </div>
