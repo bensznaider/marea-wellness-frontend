@@ -11,8 +11,7 @@ const sections: SectionConfig[] = [
     subtitle:
       "Movimiento y conexión en un ambiente de relajación pensado para vos, a través de múltiples disciplinas grupales y personalizadas.",
     highlights: [],
-    // REPLACE WITH ACTUAL IMAGE WHEN PROVIDED
-    image: "/images/about-placeholder.jpg",
+    image: "/images/about.jpeg",
     imagePosition: "right",
     button: { text: "Conocé nuestras actividades", href: "#actividades" },
   },
